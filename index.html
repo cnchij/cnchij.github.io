@@ -158,7 +158,7 @@ body.locked .app,body.locked #toast{display:none!important}
 <nav class="act"><button id="bx"><b>⬇ 엑셀 내보내기</b><small>Ekspor Excel</small></button><button id="bj"><b>백업</b><small>Backup JSON (cadangan)</small></button><button id="bi"><b>가져오기</b><small>Impor JSON</small></button><button id="br" class="dg"><b>초기화</b><small>Reset (atur ulang)</small></button></nav>
 <input type="file" id="fi" accept=".json" hidden>
 <details class="gl"><summary><b>한글 뜻</b> <small>Arti tulisan Korea</small></summary><div id="gl"></div></details>
-<div class="db"><button id="bl" class="pri"></button><button id="bk" hidden></button></div></header>
+<div class="db"><button id="bl" class="pri"></button><button id="bk" hidden></button></div><div class="db"><button id="bg" style="flex:1;display:none"></button></div></header>
 <main id="m"></main></div><dialog id="dlg"></dialog><div id="toast"></div><dialog id="cf"><p id="cft"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button id="cfn">Batal</button><button id="cfy" class="pri">Ya, lanjutkan</button></div></dialog>
 <script type="text/plain" id="app">const KEY='cnc_dashboard_v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -193,7 +193,7 @@ sched:{t:'Schedule Change Over',c:[['factory','Factory','sel',F],['no','No Mesin
 actual:{t:'Actual Proses CNC',c:[['factory','Factory','sel',F],['no','No Mesin','num'],['brand','Brand','txt'],['type','Type','sel',T],['line','Line','num'],['style','Buyer / Style','txt',,1],['pattern','Pattern','txt',,1],['operator','Operator','num'],['size','Size (pisahkan dengan |)','txt'],['status','Status','sel',['Done','On progres']]]},
 pattern:{t:'Data Pattern',c:[['factory','Factory','sel',F],['type','Type Machine','txt'],['line','Line','txt'],['buyer','Buyer','txt',,1],['pattern','Pattern','txt',,1],['size','Size','txt'],['need','Need','num'],['done','Done','num'],['update','Update','date']]}};
 const noAct=d=>true;
-const NAV=[['dash','대시보드','Dasbor (Dashboard)'],['sched','일정','Jadwal (Schedule)'],['actual','실제 공정','Proses Aktual'],['mapping','매핑','Pemetaan (Mapping)'],['pattern','패턴 데이터','Data Pola (Pattern)']];
+const NAV=[['dash','대시보드','Dasbor (Dashboard)'],['sched','일정','Jadwal (Schedule)'],['actual','실제 공정','Proses Aktual'],['mapping','매핑','Pemetaan (Mapping)'],['pattern','패턴 데이터','Data Pola (Pattern)'],['online','온라인','Online (akun yang membuka dashboard)']];
 function ask(msg,yes){$('cft').textContent=cv(msg);$('cfn').onclick=()=>$('cf').close();$('cfy').onclick=()=>{$('cf').close();yes()};$('cf').showModal()}
 let DB=null,canEdit=false,BASE={};const dbIds=new Set(),busy={},chain={};
 const status=t=>{window.ST=t;$('st').textContent=cv(t)};
@@ -259,6 +259,7 @@ const cof=co.filter(r=>byBuyer(r)&&(!df||r.factory==df)&&(!dq||Object.values(r).
 const byP={};open.forEach(r=>{const k=r.pattern+' · '+r.buyer.split(' ').slice(0,2).join(' ');byP[k]=(byP[k]||0)+Math.abs(sel(r))});
 const top=Object.fromEntries(Object.entries(byP).sort((a,b)=>b[1]-a[1]).slice(0,8));
 return `<div class="grid">
+<div class="card kpi"><b id="onk" style="color:var(--ok)">${onlineArr().length}</b><span><i class="kr">온라인</i><span id="ons">${onlineSub()}</span></span></div>
 <div class="card kpi"><b>${C.length}</b><span><i class="kr">예정 머신</i>Mesin terjadwal (F1 ${C.filter(r=>r.factory=='F1').length} · F2 ${C.filter(r=>r.factory=='F2').length})</span></div>
 ${noAct(S.date)?'':`<div class="card kpi"><b>${A.length}</b><span>Proses aktual · ${A.filter(r=>r.status=='Done').length} Done</span></div>`}
 <div class="card kpi"><b>${need?Math.round(done/need*100):0}%</b><span><i class="kr">패턴 완료율</i>Pattern selesai (${done}/${need} pcs)</span></div>
@@ -305,7 +306,7 @@ function render(){
 if(tab=='actual'&&noAct(S.date))tab='dash';$('nav').innerHTML=NAV.filter(([k])=>!(k=='actual'&&noAct(S.date))).map(([k,l,i])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')"><b>${l}</b><small>${i||''}</small></button>`).join('');
 $('sub').textContent='기준일 (Data per) '+S.date+(S.saved?' · tersimpan '+new Date(S.saved).toLocaleString(LOC()):'');
 $('dt').value=S.date;$('hs').innerHTML='<option value="">기록 (Riwayat tanggal)…</option>'+keys().reverse().map(k=>`<option ${k==S.date?'selected':''}>${k}</option>`).join('');
-$('m').innerHTML=!S.snaps[S.date]?banner():tab=='dash'?dash():tab=='mapping'?mapView():tbl(tab);
+$('m').innerHTML=tab=='online'?onlineView():!S.snaps[S.date]?banner():tab=='dash'?dash():tab=='mapping'?mapView():tbl(tab);
 bindBuyer();
 if(tab=='mapping'&&S.snaps[S.date]){$('mq').oninput=e=>{q=e.target.value;const p=e.target.selectionStart;render();$('mq').focus();$('mq').setSelectionRange(p,p)};$('mf').onchange=e=>{fac=e.target.value;render()}}
 if(tab=='dash'&&S.snaps[S.date]){$('dq').oninput=e=>{dq=e.target.value;const p=e.target.selectionStart;render();$('dq').focus();$('dq').setSelectionRange(p,p)};$('df').onchange=e=>{df=e.target.value;render()}}
@@ -361,7 +362,7 @@ function applyAuth(){document.body.dataset.l=LANG;$('lgi').className=LANG=='id'?
 $('ttl').textContent=t('CNC 머신 센터','Pusat Mesin CNC');document.title=t('CNC 머신 센터','Pusat Mesin CNC')+' F1 + F2';
 $('mode').textContent=ME?t('편집 모드','Mode edit')+' · '+(ME.name||ME.id):t('읽기 전용','Hanya lihat');
 $('bl').textContent=ME?t('로그아웃','Keluar'):t('로그인 (수정하려면)','Masuk (untuk mengedit)');$('bl').className=ME?'':'pri';
-$('bk').hidden=true;$('bl').style.display=(ME||location.hash=='#login')?'':'none';$('bk').textContent=t('계정 관리','Kelola akun');$('br').style.display=ME&&IS_OWNER?'':'none';setEdit(!!ME);if(ME)beat();showOnline()}
+$('bk').hidden=true;$('bl').style.display=(ME||location.hash=='#login')?'':'none';$('bk').textContent=t('계정 관리','Kelola akun');$('br').style.display=ME&&IS_OWNER?'':'none';setEdit(!!ME);beat();showOnline()}
 function setLang(l){LANG=l;try{localStorage.setItem('cnc_lang',l)}catch(e){}applyAuth();render();if(window.ST!==undefined)status(window.ST)}
 $('lgi').onclick=()=>setLang('id');$('lgk').onclick=()=>setLang('ko');
 function loginDlg(){openDlg(`<h3>${t('로그인','Masuk untuk mengedit')}</h3><div class="fg"><div class="fld"><label>ID</label><input id="li" autocomplete="username"></div><div class="fld"><label>${t('비밀번호','Kata sandi')}</label><input id="lp" type="password" autocomplete="current-password"></div></div><p id="le" style="color:var(--wa)"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button onclick="$('dlg').close()">${t('취소','Batal')}</button><button class="pri" id="lo">${t('로그인','Masuk')}</button></div>`);$('lo').onclick=doLogin;$('lp').onkeydown=e=>{if(e.key=='Enter')doLogin()}}
@@ -377,9 +378,55 @@ async function accSave(){const id=$('ai').value.trim().toLowerCase(),nm=$('an').
 if(!/^[a-z0-9_.-]{3,30}$/.test(id)||pw.length<6)return toast(t('ID: 영문 소문자/숫자 3자 이상, 비밀번호: 6자 이상','ID 3-30 karakter (a-z, 0-9, _ . -), kata sandi min. 6 karakter'));
 try{const salt=hx(crypto.getRandomValues(new Uint8Array(16))),hash=await hpw(pw,salt),o={name:nm||id,salt,hash,at:new Date().toISOString()};await DB.doc('accounts/'+id).set(o);ACC[id]=o;accDlg();toast(t('계정이 저장되었습니다','Akun tersimpan'))}catch(e){toast(t('계정 저장 실패','Gagal menyimpan akun'))}}
 function accDel(id){ask(t('이 계정을 삭제할까요?','Hapus akun ini?'),async()=>{try{await DB.doc('accounts/'+id).delete();delete ACC[id];accDlg()}catch(e){toast(t('계정 삭제 실패','Gagal menghapus akun'))}})}
-var PRES={};
-function beat(off){if(!DB||!ME)return;const r=DB.doc('presence/'+ME.id);(off?r.delete():r.set({name:ME.name||ME.id,at:Date.now()})).catch(()=>{})}
-function showOnline(){const e=$('onl');if(!e)return;const n=Date.now(),a=Object.entries(PRES).filter(([i,p])=>p&&n-p.at<75000);e.innerHTML='<b>'+t('온라인','Online')+' ('+a.length+')</b>'+(a.length?a.map(([i,p])=>'<div><span style="color:var(--ok)">●</span> '+esc(p.name||i)+(ME&&ME.id==i?' ('+t('나','Anda')+')':'')+'</div>').join(''):'<div class="mu">'+t('온라인 계정 없음','Tidak ada akun online')+'</div>')}
+var PRES={},RP={},RM=null,CLN='',DP={},MYUID=null,CDB=null;
+var VIEWER=null;
+var GID=(function(){try{var g=sessionStorage.getItem('cnc_gid');if(!g){g='tamu-'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('cnc_gid',g)}return g}catch(e){return 'tamu-'+Math.random().toString(36).slice(2,10)}})(),GDEL=false,SINCE=(function(){try{var v=+sessionStorage.getItem('cnc_since');if(!v){v=Date.now();sessionStorage.setItem('cnc_since',v)}return v}catch(e){return Date.now()}})();
+function myId(){return ME?ME.id:VIEWER?'g-'+VIEWER.email.toLowerCase().replace(/[^a-z0-9]/g,'_'):GID}
+function myPres(){return ME?{name:ME.name||ME.id,role:'editor',guest:false}:VIEWER?{name:VIEWER.name,email:VIEWER.email,role:'viewer',guest:false}:CLN?{name:CLN,role:'viewer',guest:false}:{name:'Tamu',role:'tamu',guest:true}}
+function beat(off){pushRoom(off);if(!DB)return;const id=myId(),r=DB.doc('presence/'+id);
+if((ME||VIEWER)&&!GDEL&&!off){GDEL=true;DB.doc('presence/'+GID).delete().catch(()=>{})}
+(off?r.delete():r.set(Object.assign(myPres(),{since:SINCE,at:Date.now()}))).catch(()=>{})}
+function showOnline(){const e=$('onl');if(!e)return;e.style.display='';const n=Date.now();let P=Object.assign({},RPN(),PRES);
+if(!DB){P=Object.assign({},RPN());P[myId()]=Object.assign(myPres(),{since:SINCE,at:n})}
+const role=p=>p.role||(p.guest?'tamu':'editor'),ord={editor:0,viewer:1,tamu:2};
+const a=Object.entries(P).filter(([i,p])=>p&&n-p.at<75000).sort((x,y)=>(ord[role(x[1])]-ord[role(y[1])])||((x[1].since||0)-(y[1].since||0))),me=myId();
+const cnt={editor:0,viewer:0,tamu:0};a.forEach(([i,p])=>cnt[role(p)]++);
+const hm=ms=>{try{return new Date(ms).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}catch(x){return''}};
+const dur=ms=>{const s=Math.max(0,Math.round(ms/1000));if(s<60)return s+' '+t('초','dtk');const m=Math.floor(s/60);if(m<60)return m+' '+t('분','mnt');return Math.floor(m/60)+' '+t('시간','j')+' '+(m%60)+' '+t('분','mnt')};
+const LB={editor:[t('편집','Editor'),'var(--ac)'],viewer:[t('읽기 전용','Hanya lihat'),'var(--ok)'],tamu:[t('손님','Tamu'),'var(--mu)']};
+let h='<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap"><b>'+t('온라인','Online')+' ('+a.length+')</b><span class="mu" style="font-size:11.5px">'+[cnt.editor?LB.editor[0]+' '+cnt.editor:'',cnt.viewer?LB.viewer[0]+' '+cnt.viewer:'',cnt.tamu?LB.tamu[0]+' '+cnt.tamu:''].filter(Boolean).join(' · ')+'</span></div>';
+if(!a.length)h+='<div class="mu" style="padding:2px 0">'+t('온라인 없음','Tidak ada yang online')+'</div>';
+const ac=a.filter(([i,p])=>role(p)!='tamu'),ed=a.filter(([i,p])=>role(p)=='editor'),nmOf=([i,p])=>esc(p.name||i)+(i==me?' ('+t('나','Anda')+')':'');
+if(ac.length>=2)h+='<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--okb);color:var(--ok);font-size:12px"><b>'+ac.length+' '+t('계정 온라인','akun online')+'</b>: '+ac.map(nmOf).join(', ')+'</div>';
+if(ed.length>=2)h+='<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--wab);color:var(--wa);font-size:12px"><b>'+t('주의','Perhatian')+':</b> '+ed.length+' '+t('편집자가 동시에 접속 중','editor online bersamaan')+' ('+ed.map(nmOf).join(', ')+'). '+t('같은 날짜를 동시에 수정하면 나중에 저장한 내용이 덮어씁니다.','Jika mengedit tanggal yang sama bersamaan, data yang disimpan terakhir akan menimpa yang lain.')+'</div>';
+a.slice(0,12).forEach(([i,p])=>{const r=role(p),nm=r=='tamu'?t('손님','Tamu')+' '+String(i).replace(/^tamu-/,'').slice(0,4).toUpperCase():esc(p.name||i);
+const sub=[p.email?esc(p.email):'',p.since?t('접속','sejak')+' '+hm(p.since)+' ('+dur(n-p.since)+')':'',t('최근 활동','aktif')+' '+dur(n-p.at)+' '+t('전','lalu')].filter(Boolean).join(' · ');
+h+='<div style="padding:4px 0;border-top:1px solid var(--bd);margin-top:4px"><div style="display:flex;gap:6px;align-items:baseline;flex-wrap:wrap"><span style="color:var(--ok)">●</span><b>'+nm+'</b>'+(i==me?'<span class="mu">('+t('나','Anda')+')</span>':'')+'<span style="margin-left:auto;font-size:11px;border:1px solid '+LB[r][1]+';color:'+LB[r][1]+';border-radius:10px;padding:0 7px">'+LB[r][0]+'</span></div><div class="mu" style="font-size:11.5px;padding-left:16px;word-break:break-all">'+sub+'</div></div>'});
+if(a.length>12)h+='<div class="mu" style="padding:2px 0">+'+(a.length-12)+' '+t('더','lainnya')+'</div>';
+e.innerHTML=h;updOnline()}
+function RPN(){const o={},n=Date.now(),by={};for(const k in RP){o[k]=Object.assign({},RP[k],{at:n});if(RP[k].by)by[RP[k].by]=1}for(const k in DP){const u=k.slice(2);if(u==MYUID||by[u])continue;o[k]=DP[k]}return o}
+function onlineArr(){const n=Date.now();let P=Object.assign({},RPN(),PRES);if(!DB){P=Object.assign({},RPN());P[myId()]=Object.assign(myPres(),{since:SINCE,at:n})}
+const role=p=>p.role||(p.guest?'tamu':'editor'),ord={editor:0,viewer:1,tamu:2};
+return Object.entries(P).filter(([i,p])=>p&&n-p.at<75000).sort((x,y)=>(ord[role(x[1])]-ord[role(y[1])])||((x[1].since||0)-(y[1].since||0)))}
+function onlineSub(){const a=onlineArr(),ac=a.filter(([i,p])=>(p.role||(p.guest?'tamu':'editor'))!='tamu').length;return t('지금 접속 중','Online sekarang')+' ('+ac+' '+t('계정','akun')+' · '+(a.length-ac)+' '+t('손님','tamu')+')'}
+function onlineRows(){const a=onlineArr(),n=Date.now(),me=myId(),role=p=>p.role||(p.guest?'tamu':'editor');
+const LB={editor:[t('편집','Editor'),'var(--ac)'],viewer:[t('읽기 전용','Hanya lihat'),'var(--ok)'],tamu:[t('손님','Tamu'),'var(--mu)']};
+const hm=ms=>{try{return new Date(ms).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})}catch(x){return''}};
+const dur=ms=>{const s=Math.max(0,Math.round(ms/1000));if(s<60)return s+' '+t('초','dtk');const m=Math.floor(s/60);if(m<60)return m+' '+t('분','mnt');return Math.floor(m/60)+' '+t('시간','j')+' '+(m%60)+' '+t('분','mnt')};
+if(!a.length)return '<div class="mu">'+t('온라인 없음','Tidak ada yang online')+'</div>';
+const rows=a.map(([i,p],k)=>{const r=role(p),nm=r=='tamu'?t('손님','Tamu')+' '+String(i).replace(/^(tamu-|r-)/,'').slice(0,4).toUpperCase():esc(p.name||i);
+return '<tr><td>'+(k+1)+'</td><td><span style="color:var(--ok)">●</span> <b>'+nm+'</b>'+(i==me?' <span class="mu">('+t('나','Anda')+')</span>':p.mine?' <span class="mu">('+t('나','Anda')+' · tab lain)</span>':'')+(p.email?'<div class="mu" style="font-size:11.5px">'+esc(p.email)+'</div>':'')+'</td><td><span style="font-size:11px;border:1px solid '+LB[r][1]+';color:'+LB[r][1]+';border-radius:10px;padding:0 7px">'+LB[r][0]+'</span></td><td>'+(p.since?hm(p.since)+' ('+dur(n-p.since)+')':'-')+'</td></tr>'}).join('');
+return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>'+t('계정','Akun')+'</th><th>'+t('구분','Peran')+'</th><th>'+t('접속','Sejak')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}
+function onlineView(){return '<div class="card"><h3>온라인 <small class="id">Online · akun yang sedang membuka dashboard</small></h3><div class="mu" id="onh" style="margin:2px 0 10px">'+onlineSub()+'</div><div id="onv">'+onlineRows()+'</div></div>'}
+function updOnline(){const k=$('onk');if(k)k.textContent=onlineArr().length;const s2=$('ons');if(s2)s2.textContent=onlineSub();const h=$('onh');if(h)h.textContent=onlineSub();const v=$('onv');if(v)v.innerHTML=onlineRows()}
+function pushRoom(off){dbBeat(off);if(!RM)return;const p=myPres();try{RM.presence({name:p.name,role:p.role,guest:p.guest,email:p.email||null,since:SINCE}).catch(()=>{})}catch(e){}}
+async function dbBeat(off){if(!CDB||!MYUID)return;const r=CDB.doc('presence/'+MYUID);try{if(off)await r.delete();else{const p=myPres();await r.set({name:p.name,role:p.role,guest:p.guest,email:p.email||null,since:SINCE,at:Date.now()})}}catch(e){}}
+(async()=>{try{const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;MYUID=await us.id();if(!MYUID)return;CDB=db;
+db.collection('presence').onSnapshot(sn=>{DP={};sn.docs.forEach(d=>{DP['u-'+d.id]=d.data()||{}});showOnline()},()=>{});dbBeat();showOnline()}catch(e){}})();
+(async()=>{try{const room=await claude.use('room');if(!room)return;RM=room;
+try{const u=await claude.use('user');if(u){const m=await u.me();if(m&&m.name)CLN=m.name}}catch(e){}
+room.onPeers(ch=>{RP={};ch.peers.forEach(p=>{if(p.sameTab)return;const pr=p.presence||{};if(!pr.name&&!pr.role)return;RP['r-'+p.peer]={name:pr.name||'',role:pr.role||(p.guest?'tamu':'viewer'),email:pr.email||'',since:pr.since||p.updatedAt,guest:!!p.guest,mine:!!p.isMe,by:p.by||''}});showOnline()});
+pushRoom();showOnline()}catch(e){}})();
 setInterval(()=>{beat();showOnline()},30000);setInterval(showOnline,15000);addEventListener('pagehide',()=>beat(1));
 $('bl').onclick=()=>ME?logout():loginDlg();$('bk').onclick=accDlg;
 async function initApp(){applyAuth();render();
@@ -387,8 +434,8 @@ try{const c=window.FIREBASE_CONFIG;if(!c||/ISI_DI_SINI/.test(c.apiKey))throw 0;f
 applyAuth();
 if(!DB){status(t('Firebase 미설정: 읽기 전용','Firebase belum dikonfigurasi: hanya lihat'));return}
 status(t('읽기 전용 · 로그인하면 수정할 수 있습니다','Mode lihat saja · login untuk mengedit'));
-AUTH.onAuthStateChanged(u=>{ME=u&&u.email?{id:u.email.split('@')[0],name:u.email.split('@')[0]}:null;IS_OWNER=!!ME&&ME.id==window.ADMIN_ID;applyAuth();render()});
-DB.collection('presence').onSnapshot(sn=>{PRES={};sn.docs.forEach(d=>PRES[d.id]=d.data()||{});showOnline()},e=>console.error(e));
+AUTH.onAuthStateChanged(u=>{const ed=!!(u&&u.email&&u.email.toLowerCase().endsWith('@'+window.ID_DOMAIN));ME=ed?{id:u.email.split('@')[0],name:u.email.split('@')[0]}:null;VIEWER=(u&&u.email&&!ed)?{email:u.email,name:u.displayName||u.email.split('@')[0]}:null;GDEL=false;IS_OWNER=!!ME&&ME.id==window.ADMIN_ID;applyAuth();render()});
+beat();DB.collection('presence').onSnapshot(sn=>{PRES={};sn.docs.forEach(d=>PRES[d.id]=d.data()||{});showOnline()},e=>console.error(e));
 DB.collection('snaps').onSnapshot(sn=>{sn.docChanges().forEach(c=>{const id=c.doc.id,d=c.doc.data()||{};if(c.type=='removed'||d.deleted){delete S.snaps[id];dbIds.delete(id)}else if(d.snap&&!c.doc.metadata.hasPendingWrites){S.snaps[id]=norm(d.snap);dbIds.add(id);if(d.at&&(!S.saved||d.at>S.saved))S.saved=d.at}});
 if(keys().length)load(S.snaps[S.date]?S.date:keys().pop());render()},e=>console.error(e))}
 async function doLogin(){const id=$('li').value.trim().toLowerCase(),bad=t('ID 또는 비밀번호가 올바르지 않습니다','ID atau kata sandi salah');
@@ -404,8 +451,11 @@ const DEMO=/ISI_DI_SINI/.test(window.FIREBASE_CONFIG.apiKey),STORE='cnc_fb_coba'
 let guest=true;
 const setGuest=v=>{guest=v;try{v?sessionStorage.setItem('cnc_guest','1'):sessionStorage.removeItem('cnc_guest')}catch(e){}};
 const A0=applyAuth;
-applyAuth=function(){A0();const open=!!ME||guest;document.body.classList.toggle('locked',!open);$('gate').style.display=open?'none':'flex';
-$('bl').style.display='';$('bl').textContent=ME?t('로그아웃','Logout'):t('로그인','Login');if(DEMO)$('onl').style.display='none'};
+applyAuth=function(){A0();const open=!!ME||!!VIEWER||guest;document.body.classList.toggle('locked',!open);$('gate').style.display=open?'none':'flex';
+$('bl').style.display='';$('bl').textContent=ME?t('로그아웃','Logout'):t('로그인','Login');
+if(VIEWER&&!ME)$('mode').textContent=t('읽기 전용','Hanya lihat')+' · '+VIEWER.name;
+const bg=$('bg');bg.style.display=(DB&&AUTH&&!ME)?'':'none';bg.textContent=VIEWER?t('Google 로그아웃','Keluar Google')+' ('+VIEWER.email+')':t('Google로 로그인 (보기 전용)','Masuk dengan Google (hanya lihat)');beat();showOnline()};
+$('bg').onclick=async()=>{if(!AUTH)return;if(VIEWER){beat(1);try{await AUTH.signOut()}catch(e){}return}try{await AUTH.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){toast(t('Google 로그인 실패','Gagal masuk dengan Google'))}};
 $('bl').onclick=()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(ME){setGuest(true);if(DEMO){ME=null;IS_OWNER=false;try{sessionStorage.removeItem('cnc_demo')}catch(e){}}else logout()}else setGuest(false);applyAuth();render()};
 $('gv').onclick=()=>{setGuest(true);$('gf').reset();$('ge').textContent='';applyAuth();render()};
 const masuk=id=>{ME={id,name:id};IS_OWNER=id==window.ADMIN_ID;try{sessionStorage.setItem('cnc_demo',id)}catch(e){}};
