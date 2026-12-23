@@ -136,6 +136,10 @@ small.pm{font-size:inherit;color:inherit;font-weight:inherit;opacity:1}
 .c1{top:3px}.c2{top:34px}
 .gt{position:absolute;top:19px;transform:translateX(-50%);font-size:9px;color:var(--mu);font-variant-numeric:tabular-nums;cursor:default}
 .gt.rd{color:#ef4444;font-weight:700}
+.c1.h{background:#5d5878}
+.gr>.gn{position:sticky;left:0;z-index:4;background:#15151b;align-self:stretch;display:flex;align-items:center;gap:4px}
+.gw{padding-left:0}.gw>h3,.gw>.lg{padding-left:10px}.gr>.gn{padding-left:10px}
+.lgt{margin-left:auto;display:flex;gap:6px;align-items:center;cursor:pointer;color:#fff;font-size:12px}
 .gm,.gn,.gn .mu,.gt:not(.rd){color:#fff}
 .gm{font-weight:600}.gn{font-weight:600}.gn .mu{font-weight:500}
 .c1{background:#7c5cf0}.c2{background:#0e857a}
@@ -282,21 +286,31 @@ T.forEach(fn=>lv.forEach(o=>{if(o.i>=0)return;const j=MO.findIndex((m,k)=>!used[
 const pos=o=>{if(o.i>=0)return o.i;const L=MO.map(m=>m.f).lastIndexOf(o.r.factory);return L>=0?L+.5+o.n/1e4:1e6+(o.r.factory=='F2'?1e3:0)+o.n};
 return lv.map(o=>[o,pos(o)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0].x)}
 const HOLI={"2026-06-01":["Hari Lahir Pancasila","판차실라의 날"],"2026-06-16":["1 Muharam (Tahun Baru Islam)","이슬람 신년"],"2026-08-17":["Hari Kemerdekaan RI","인도네시아 독립기념일"],"2026-08-25":["Maulid Nabi Muhammad SAW","예언자 탄신일"],"2026-12-24":["Cuti bersama Natal","성탄절 연휴(공동 휴가)"],"2026-12-25":["Natal (Kelahiran Yesus Kristus)","성탄절"],"2027-01-01":["Tahun Baru 2027","신정"],"2027-01-05":["Isra Mikraj Nabi Muhammad SAW","이스라 미라지"],"2027-02-05":["Cuti bersama Imlek","음력 설 연휴(공동 휴가)"],"2027-02-06":["Tahun Baru Imlek","음력 설"],"2027-03-08":["Hari Suci Nyepi","녜피(발리 힌두 새해)"],"2027-03-09":["Cuti bersama Idul Fitri","이둘 피트리 연휴(공동 휴가)"],"2027-03-10":["Idul Fitri 1448 H","이둘 피트리(라마단 종료 축제)"],"2027-03-11":["Idul Fitri 1448 H","이둘 피트리(라마단 종료 축제)"],"2027-03-12":["Cuti bersama Idul Fitri","이둘 피트리 연휴(공동 휴가)"],"2027-03-15":["Cuti bersama Idul Fitri","이둘 피트리 연휴(공동 휴가)"],"2027-03-25":["Cuti bersama Wafat Yesus Kristus","성금요일 연휴(공동 휴가)"],"2027-03-26":["Wafat Yesus Kristus","성금요일"],"2027-03-28":["Paskah (Kebangkitan Yesus Kristus)","부활절"],"2027-05-01":["Hari Buruh Internasional","노동절"],"2027-05-06":["Kenaikan Yesus Kristus","예수 승천일"],"2027-05-17":["Idul Adha 1448 H","이둘 아드하"],"2027-05-18":["Cuti bersama Idul Adha","이둘 아드하 연휴(공동 휴가)"],"2027-05-19":["Cuti bersama Waisak","석가탄신일 연휴(공동 휴가)"],"2027-05-20":["Hari Raya Waisak","석가탄신일(와이삭)"],"2027-06-01":["Hari Lahir Pancasila","판차실라의 날"],"2027-06-06":["1 Muharam (Tahun Baru Islam)","이슬람 신년"],"2027-08-15":["Maulid Nabi Muhammad SAW","예언자 탄신일"],"2027-08-17":["Hari Kemerdekaan RI","인도네시아 독립기념일"],"2027-12-24":["Cuti bersama Natal","성탄절 연휴(공동 휴가)"],"2027-12-25":["Natal (Kelahiran Yesus Kristus)","성탄절"],"2027-12-26":["Isra Mikraj Nabi Muhammad SAW","이스라 미라지"]};
+let SHOWH=true;try{SHOWH=localStorage.getItem('cnc_hist')!=='0'}catch(e){}
+function histRows(R){
+const norm=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim(),mk=r=>r.factory+'-'+r.no,skip=new Set(),best={},by={};
+R.forEach(r=>{skip.add(mk(r)+'|'+norm(r.style)+'|'+norm(r.pattern));if(r.co_style)skip.add(mk(r)+'|'+norm(r.co_style)+'|'+norm(r.co_pattern))});
+Object.keys(S.snaps).sort().filter(dt=>dt<S.date).forEach(dt=>{(S.snaps[dt].sched||[]).forEach(r=>{if(!r.start||!r.end||!r.style||r.start>S.date)return;const k=mk(r)+'|'+norm(r.style)+'|'+norm(r.pattern);if(skip.has(k))return;best[k]=r})});
+Object.values(best).forEach(r=>{(by[mk(r)]=by[mk(r)]||[]).push({...r,ve:r.end})});
+Object.keys(by).forEach(m=>{const cur=R.find(r=>mk(r)==m),a=by[m].sort((x,y)=>x.start<y.start?-1:x.start>y.start?1:0);
+a.forEach((h,i)=>{const nx=i+1<a.length?a[i+1].start:(cur&&cur.start);if(nx&&nx<h.ve)h.ve=nx;if(h.ve>S.date)h.ve=S.date;if(h.ve<h.start)h.ve=h.start})});
+return by}
 function gantt(rows){
 const R=mapSort(rows.filter(r=>r.start&&r.end));
 if(!R.length)return '';
 const D=s=>s?new Date(s).getTime():NaN;
 let mn=Infinity,mx=-Infinity;
 R.forEach(r=>[r.start,r.end,r.co_start,r.co_end].forEach(s=>{const t=D(s);if(!isNaN(t)){mn=Math.min(mn,t);mx=Math.max(mx,t)}}));
+const H=SHOWH?histRows(R):{};Object.values(H).forEach(a=>a.forEach(h=>{const t=D(h.start);if(!isNaN(t))mn=Math.min(mn,t)}));
 const td=new Date(S.date).getTime();mn=Math.min(mn,td);mx=Math.max(mx,td);
-const fl=new Date(S.date);fl.setUTCMonth(fl.getUTCMonth()-3);fl.setUTCDate(1);mn=Math.max(mn,fl.getTime());
+const fl=new Date(S.date);fl.setUTCMonth(fl.getUTCMonth()-3);fl.setUTCDate(1);if(!SHOWH)mn=Math.max(mn,fl.getTime());
 const sp=mx-mn||1,pc=t=>(t-mn)/sp*100;
 let lines='',lab='';
 const d0=new Date(mn);const d=new Date(d0.getFullYear(),d0.getMonth(),1);let tk='';
 while(d.getTime()<=mx){const x=Math.max(0,pc(d.getTime()));lines+=`<span class="ml" style="left:${x}%"></span>`;lab+=`<span class="gm" style="left:${x}%">${d.toLocaleDateString(LOC(),{month:'short',year:'2-digit'})}</span>`;for(let dy=1,dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();dy<=dim;dy++){const dt=new Date(d.getFullYear(),d.getMonth(),dy),t=dt.getTime();if(t<mn||t>mx)continue;const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(dy).padStart(2,'0'),h=HOLI[key],wd=dt.getDay(),red=h||wd==0||wd==6;tk+=`<span class="gt${red?' rd':''}" style="left:${pc(t+432e5)}%" title="${dt.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${h?' · '+(LANG=='ko'?h[1]:h[0]):''}">${dy}</span>`}d.setMonth(d.getMonth()+1)}
 lines+=`<span class="td" style="left:${pc(td)}%" title="Hari ini"></span>`;
 const bar=(a,b,c,tip,txt,pat)=>{let x=D(a);const y=D(b);if(isNaN(x)||isNaN(y)||y<mn)return '';x=Math.max(x,mn);return `<i class="gb ${c}" style="left:${pc(x)}%;width:${Math.max(pc(y)-pc(x),.5)}%" title="${esc(tip)}">${'<span class="g1">'+esc(txt)+'</span>'}${pat?'<span class="g2">'+esc(pat)+'</span>':''}</i>`};
-return `<div class="gw"><h3>교체 일정 타임라인 <small class="id">Timeline Jadwal Change Over</small></h3><div class="lg"><span><i style="background:#7c5cf0"></i>현재 일정 (Jadwal saat ini)</span><span><i style="background:#0e857a"></i>교체 (Change over, jadwal berikutnya)</span><span><i style="background:#ef4444;width:3px;height:12px"></i>오늘 (Hari ini)</span></div><div class="gi" style="min-width:${Math.max(900,Math.ceil(sp/864e5)*13+150)}px"><div class="gr"><div class="gn"></div><div class="tr" style="height:36px">${lab}${tk}</div></div>${R.map(r=>`<div class="gr"><div class="gn">${esc(r.factory)}-${esc(r.no)} <span class="mu">${esc(r.brand)}</span></div><div class="tr">${lines}${bar(r.start,r.end,'c1',r.style+' | '+r.pattern+' | '+r.start+' s/d '+r.end,r.style,r.pattern)}${bar(r.co_start,r.co_end,'c2','CO: '+r.co_style+' | '+r.co_pattern+' | '+r.co_start+' s/d '+r.co_end,r.co_style,r.co_pattern)}</div></div>`).join('')}</div></div>`}
+return `<div class="gw"><h3>교체 일정 타임라인 <small class="id">Timeline Jadwal Change Over</small></h3><div class="lg"><span><i style="background:#7c5cf0"></i>현재 일정 (Jadwal saat ini)</span><span><i style="background:#0e857a"></i>교체 (Change over, jadwal berikutnya)</span><span><i style="background:#5d5878"></i>이력 (Riwayat)</span><span><i style="background:#ef4444;width:3px;height:12px"></i>오늘 (Hari ini)</span><label class="lgt"><input type="checkbox" id="hist" ${SHOWH?'checked':''} onchange="SHOWH=this.checked;try{localStorage.setItem('cnc_hist',SHOWH?'1':'0')}catch(e){};render()"> 이력 표시 (Tampilkan riwayat)</label></div><div class="gi" style="min-width:${Math.max(900,Math.ceil(sp/864e5)*13+150)}px"><div class="gr"><div class="gn"></div><div class="tr" style="height:36px">${lab}${tk}</div></div>${R.map(r=>`<div class="gr"><div class="gn">${esc(r.factory)}-${esc(r.no)} <span class="mu">${esc(r.brand)}</span></div><div class="tr">${lines}${(H[r.factory+'-'+r.no]||[]).map(h=>bar(h.start,h.ve,'c1 h','[Riwayat] '+h.style+' | '+h.pattern+' | '+h.start+' s/d '+h.end,h.style,h.pattern)).join('')}${bar(r.start,r.end,'c1',r.style+' | '+r.pattern+' | '+r.start+' s/d '+r.end,r.style,r.pattern)}${bar(r.co_start,r.co_end,'c2','CO: '+r.co_style+' | '+r.co_pattern+' | '+r.co_start+' s/d '+r.co_end,r.co_style,r.co_pattern)}</div></div>`).join('')}</div></div>`}
 function tbl(k){
 const c=CFG[k],rows=S[k];const L=q.toLowerCase();const U={};const colOk=r=>Object.entries(colf).every(([f,v])=>{if(!v)return true;const y=String(v).toLowerCase(),x=String(r[f]??'').toLowerCase();if(!U[f])U[f]=new Set(rows.map(z=>String(z[f]??'').toLowerCase()));return U[f].has(y)?x===y:x.includes(y)});
 const vis=rows.map((r,i)=>[r,i]).filter(([r])=>byBuyer(r)&&(!fac||r.factory==fac)&&(k!='pattern'||!ket||(sel(r)>=0?'Done':'on progres')==ket)&&(k!='sched'||colOk(r))&&(!L||Object.values(r).join(' ').toLowerCase().includes(L)));
