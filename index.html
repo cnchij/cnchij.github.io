@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CNC Machine Center Dashboard F1 + F2</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f5f7;--card:#fff;--tx:#1b1f27;--mu:#667085;--bd:#e3e6eb;--ac:#0f6fde;--ok:#12805c;--wa:#c2410c;--okb:#dcf5ea;--wab:#ffe9d9}
@@ -136,6 +136,30 @@ small.pm{font-size:inherit;color:inherit;font-weight:inherit;opacity:1}
 .c1{top:3px}.c2{top:34px}
 .gt{position:absolute;top:19px;transform:translateX(-50%);font-size:9px;color:var(--mu);font-variant-numeric:tabular-nums;cursor:default}
 .gt.rd{color:#ef4444;font-weight:700}
+.ovh{margin:0 0 2px;font-size:28px;letter-spacing:-.5px}.ovs{color:var(--mu);font-size:13px;margin-bottom:14px}
+.ovk{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ovkc{position:relative;overflow:hidden;border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,#1b1b24,#15151b);border:1px solid var(--bd)}
+.ovkc .ic,.alr .ic{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:14px;font-weight:700;flex:none}
+.ovkc .ovl{margin-left:8px;color:var(--mu);font-size:12.5px;vertical-align:middle}
+.ovkc b{display:block;font-size:32px;line-height:1.1;margin:10px 0 2px;letter-spacing:-.5px}
+.ovsub{color:var(--mu);font-size:12px}.ovch{margin-top:8px;font-size:11.5px;color:var(--mu)}.ovch em{font-style:normal;margin-left:6px}
+.ovkc .sp{position:absolute;right:12px;bottom:12px}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.chip.up{background:rgba(52,211,153,.16);color:#34d399}.chip.dn{background:rgba(239,68,68,.16);color:#f87171}.chip.eq{background:rgba(154,154,168,.16);color:#c9c9d3}.chip.nt{background:rgba(34,211,238,.14);color:#22d3ee}
+.ovrow{display:grid;gap:12px;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);margin-top:12px}
+.ov3{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:12px}
+@media(max-width:1100px){.ovrow{grid-template-columns:1fr}}
+.ovtit{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}.ovtit h3{margin:0;font-size:15px;color:var(--tx)}.ovtit a{font-size:12px;color:#a78bfa;cursor:pointer}
+.ovlg{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mu)}.ovlg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.alr{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:#1a1a22;margin-bottom:8px}
+.alt{flex:1;min-width:0}.alt b{display:block;font-size:13px}.alt span{display:block;font-size:11.5px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.alr em{font-style:normal;font-size:11.5px;color:var(--mu);white-space:nowrap}
+.stkr{display:flex;align-items:center;gap:10px;margin-bottom:12px}.stkr b{width:26px}.stkr em{font-style:normal;color:var(--mu);width:26px;text-align:right}
+.stk{flex:1;display:flex;height:26px;border-radius:8px;overflow:hidden;background:#1d1d25}.stk i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff;min-width:0}
+.ovd td:last-child{white-space:nowrap}
+.ovt{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}.ovt th,.ovt td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}
+.ovt th:first-child,.ovt td:first-child{text-align:left}.ovt th{color:var(--mu);font-weight:600;position:static}
+.ovt .f1n{color:#22d3ee;font-weight:700}.ovt .f2n{color:#c084fc;font-weight:700}.ovt tfoot td{font-weight:800;border-bottom:0;border-top:1px solid var(--bd)}
+.sch{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}.sch.gn{background:rgba(52,211,153,.16);color:#34d399}.sch.am{background:rgba(251,146,60,.16);color:#fb923c}.sch.rd{background:rgba(239,68,68,.16);color:#f87171}
 .c1.h{background:#5d5878}
 .gr>.gn{position:sticky;left:0;z-index:4;background:#15151b;align-self:stretch;display:flex;align-items:center;gap:4px}
 .gw{padding-left:0}.gw>h3,.gw>.lg{padding-left:10px}.gr>.gn{padding-left:10px}
@@ -144,6 +168,90 @@ small.pm{font-size:inherit;color:inherit;font-weight:inherit;opacity:1}
 .gm{font-weight:600}.gn{font-weight:600}.gn .mu{font-weight:500}
 .c1{background:#7c5cf0}.c2{background:#0e857a}
 .gb{color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.3)}.gb .g2{opacity:.95}
+
+/* ===== Mapping: Industrial Steel ===== */
+.fl{--st0:#14181d;--st1:#1c2127;--st2:#242a32;--st3:#313944;--ln:#3b4450;--yl:#ffc400;--tx1:#e9edf2;--tx2:#9aa5b3;--gn:#3ddc97;--am:#ffb02e;--rd:#ff5a4d;
+position:relative;margin-bottom:18px;padding:0 14px 14px;border-radius:14px;border:2px solid var(--ln);color:var(--tx1);overflow:hidden;
+background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(180deg,var(--st1),var(--st0));box-shadow:0 6px 18px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.04)}
+.fl .hz{height:10px;margin:0 -14px;background:repeating-linear-gradient(-45deg,var(--yl) 0 14px,#15181c 14px 28px);border-bottom:2px solid #0b0d10}
+.fl .fh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0 12px}
+.fl h3{margin:0;display:flex;align-items:baseline;gap:10px;font-family:'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase}
+.fl h3 span{font-size:15px;font-weight:600;letter-spacing:.32em;color:var(--tx2)}
+.fl h3 b{font-size:34px;font-weight:800;line-height:1;color:#14181d;background:var(--yl);padding:2px 12px 3px;border-radius:4px;letter-spacing:.04em;box-shadow:0 2px 0 #9a7600}
+.fl .fs{display:flex;flex-wrap:wrap;gap:8px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;letter-spacing:.1em;font-size:13px;color:var(--tx2)}
+.fl .fs span{display:flex;align-items:baseline;gap:6px;padding:5px 12px;background:var(--st0);border:1px solid var(--ln);border-radius:6px}
+.fl .fs b{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;color:var(--tx1)}.fl .fs .lz b{color:var(--gn)}.fl .fs .nl b{color:var(--am)}
+.fl .mr{gap:10px;padding-bottom:12px;border-bottom:2px dashed rgba(255,196,0,.32)}
+.fl .mr:last-child{border-bottom:0;padding-bottom:0;margin-top:0}
+.fl .ap{position:relative;margin:12px 0;padding:0;height:26px;display:flex;align-items:center;justify-content:center;border-radius:4px;color:#10141a;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;letter-spacing:.5em;
+background:linear-gradient(180deg,#59626e 0%,#c3cbd4 28%,#e6ebf0 45%,#8b95a1 70%,#4a525c 100%);box-shadow:0 2px 6px rgba(0,0,0,.5);border:1px solid #2a3038}
+.fl .ap::before,.fl .ap::after{content:"";position:absolute;top:-4px;bottom:-4px;width:12px;border-radius:3px;background:linear-gradient(90deg,#3c444e,#9aa4b0 45%,#3c444e);border:1px solid #20252b}
+.fl .ap::before{left:6px}.fl .ap::after{right:6px}
+.fl .ap span{padding:0 14px;background:rgba(255,255,255,.28);border-radius:3px}
+.fl .mc{--pb:var(--st2);position:relative;width:184px;gap:5px;padding:0 0 9px;border-radius:7px;border:1px solid var(--ln);border-left:6px solid var(--bc,var(--ln));background:linear-gradient(180deg,var(--st2),#1f242b);color:var(--tx1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 5px rgba(0,0,0,.35);transition:transform .12s,border-color .12s,box-shadow .12s}
+.fl .mc:hover{transform:translateY(-2px);border-color:var(--yl);border-left-color:var(--bc);box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 0 1px var(--yl)}
+.fl .mc>*:not(.mh):not(.pg){margin-left:11px;margin-right:11px}
+.fl .mc .mh{display:flex;align-items:center;gap:8px;margin:0;padding:7px 10px 6px 8px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0));border-bottom:1px solid var(--ln)}
+.fl .pn{position:relative;min-width:42px;padding:2px 8px;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:20px;font-weight:700;line-height:1.25;color:#161a1f;border-radius:4px;border:1px solid #6c7682;
+background:radial-gradient(circle at 4px 4px,#2c323a 1.3px,transparent 1.8px),radial-gradient(circle at calc(100% - 4px) 4px,#2c323a 1.3px,transparent 1.8px),radial-gradient(circle at 4px calc(100% - 4px),#2c323a 1.3px,transparent 1.8px),radial-gradient(circle at calc(100% - 4px) calc(100% - 4px),#2c323a 1.3px,transparent 1.8px),linear-gradient(180deg,#e2e7ec,#a9b2bd)}
+.fl .br{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tx1);opacity:1}
+.fl .lp{flex:none;width:11px;height:11px;border-radius:50%;background:#58626f;border:1px solid rgba(0,0,0,.5);box-shadow:inset 0 1px 1px rgba(255,255,255,.25)}
+.fl .lp.g,.an .lp.g{background:var(--gn,#3ddc97);box-shadow:0 0 7px 1px rgba(61,220,151,.55)}
+.fl .lp.a,.an .lp.a{background:#ffb02e;box-shadow:0 0 8px 2px rgba(255,176,46,.65)}
+.fl .lp.r,.an .lp.r{background:#ff5a4d;box-shadow:0 0 9px 2px rgba(255,90,77,.75);animation:lpb 1.3s ease-in-out infinite}
+@keyframes lpb{50%{opacity:.45}}
+.fl .ty{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;margin-top:6px;padding:2px 9px 2px 7px;border-radius:4px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:var(--st0);border:1px solid currentColor}
+.fl .ty.lz{color:var(--gn)}.fl .ty.nl{color:var(--am)}
+.fl .ms{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:11.5px;line-height:1.35;color:var(--tx1);word-break:break-word}
+.fl .mp{font-size:11.5px;color:var(--tx2)}
+.fl .mf{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:5px;border-top:1px dashed var(--ln);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:10.5px;color:var(--tx2)}
+.fl .co{font-weight:700;color:var(--gn)}.fl .co.a{color:var(--am)}.fl .co.r{color:var(--rd)}
+.fl .pg{height:5px;margin:2px 11px 0;background:#10141a;border-radius:3px;overflow:hidden;border:1px solid #2a3038}
+.fl .pg i{display:block;height:100%;background:repeating-linear-gradient(-45deg,var(--gn) 0 6px,#2fb97f 6px 12px)}
+.fl .pg.a i{background:repeating-linear-gradient(-45deg,var(--am) 0 6px,#d98f10 6px 12px)}.fl .pg.r i{background:repeating-linear-gradient(-45deg,var(--rd) 0 6px,#c8382d 6px 12px)}
+.fl .mc.dim{opacity:.22;filter:grayscale(.6)}
+.fl .mc.add{align-items:center;justify-content:center;width:96px;min-height:96px;margin:0;padding:0;background:transparent;border:2px dashed rgba(255,196,0,.45);border-radius:7px;color:var(--yl);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.08em;text-transform:uppercase;box-shadow:none}
+.fl .mc.add:hover{background:rgba(255,196,0,.08)}
+.an{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:14px;padding:9px 14px;border-radius:10px;background:#14181d;border:2px solid #3b4450;border-left:8px solid #ffc400;color:#e9edf2;font-size:13px}
+.an .at{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:18px;letter-spacing:.3em;color:#ffc400}
+.an .ai{display:flex;align-items:center;gap:7px}.an .ai b{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:17px}
+.an .lp{width:12px;height:12px;border-radius:50%;background:#58626f;display:inline-block}
+.an small{flex:1 1 220px;text-align:right;color:#9aa5b3;font-size:11px}
+@media (max-width:800px){.fl{padding:0 10px 10px}.fl .hz{margin:0 -10px}.fl h3 b{font-size:28px}.an small{text-align:left}}
+@media (prefers-reduced-motion:reduce){.fl .lp.r{animation:none}.fl .mc{transition:none}}
+
+/* ===== Sidebar style (Inter, flat list with icons) ===== */
+html:root:root header{font-family:'Inter','Noto Sans KR',system-ui,sans-serif;font-size:13px;color:#a1a1aa;background:#0a0a0b;gap:10px}
+@media (min-width:801px){html:root:root header{margin:0;top:0;height:100vh;width:236px;border-radius:0;border:0;border-right:1px solid #1d1d22;padding:16px 12px}}
+header h1{display:grid;grid-template-columns:34px 1fr;column-gap:10px;row-gap:5px;align-items:center;flex:none;font-size:13.5px;font-weight:600;color:#fafafa;margin:0 0 4px;line-height:1.25}
+header h1 .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:linear-gradient(135deg,#a855f7,#22d3ee);color:#0a0a0b}
+header h1 .tt{display:flex;flex-direction:column;min-width:0}
+header h1 .tt small{font-size:11px;font-weight:400;color:#71717a;margin-top:1px}
+header h1>small{grid-column:1/-1;font-size:11px;line-height:1.45;color:#71717a;font-weight:400}
+header h1 #st{color:#a1a1aa;font-weight:500}
+header #mode{display:inline-block;font-size:10px;font-weight:600;padding:1px 7px;border-radius:99px;background:#1c1c21;color:#a1a1aa;margin-left:3px}
+header .db button,header .db input,header .db select{font:500 12.5px/1.2 'Inter','Noto Sans KR',sans-serif;border-radius:8px;padding:7px 10px;background:#111114;border:1px solid #27272a;color:#d4d4d8;height:34px}
+header .db button:hover{border-color:#3f3f46;color:#fff}
+header .db button.pri{background:rgba(168,85,247,.14);border-color:#a855f7;color:#f3e8ff}
+html:root:root header #bl{height:36px;font-weight:600}html:root:root header #bl.pri{background:#a855f7;border-color:#a855f7;color:#fff}
+header #bl:not(.pri){background:#111114;border-color:#27272a;color:#d4d4d8}
+#dbr #dt{font-size:14px;font-weight:600;text-align:center}
+header .lb{font-size:11px;font-weight:500;color:#71717a;margin:2px 0 -4px;text-transform:uppercase;letter-spacing:.06em}
+header .lb b,header .lb small{font-size:11px;font-weight:500;color:#71717a}
+html:root:root header #dl{color:#d4d4d8;font-size:12.5px;font-weight:500;margin:0;text-transform:none;letter-spacing:0}
+header nav{gap:2px}
+html:root:root #nav button,html:root:root .act button{flex-direction:row;align-items:center;gap:10px;padding:8px 10px;background:transparent;border:0;border-radius:8px;color:#a1a1aa;font:500 13px/1.2 'Inter','Noto Sans KR',sans-serif;width:100%;box-shadow:none}
+html:root:root #nav button:hover,html:root:root .act button:hover{background:#131316;color:#e4e4e7}
+html:root:root #nav button.on{background:#1a1a1f;color:#fff}
+html:root:root #nav button.on .ni{color:#c084fc}
+html:root:root #nav b,html:root:root .act b{font-size:13px;font-weight:500}
+html:root:root #nav small,html:root:root .act small,html:root:root #nav small.pm,html:root:root .act small.pm{font-size:13px;font-weight:500;color:inherit;opacity:1}
+html:root:root #nav button.on small{color:#fff}
+.ni{flex:none;width:16px;height:16px;display:inline-grid;place-items:center}.ni svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html:root:root .act{margin-top:6px;padding-top:8px;border-top:1px solid #1d1d22}
+html:root:root .act button.dg{color:#fb923c}
+html:root:root header #onl{background:transparent;border:0;padding:6px 10px;font-size:12px;color:#a1a1aa}
+header #onl b{color:#e4e4e7;font-weight:600}
 </style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -155,12 +263,12 @@ window.ID_DOMAIN="cnc.local";   /* ID login = ID + @cnc.local di Firebase Authen
 window.ADMIN_ID="admin";        /* hanya ID ini yang melihat tombol Reset */
 </script>
 </head><body>
-<div class="app"><header><h1>⚙️ <span id="ttl"></span> <span class="mu" id="mode"></span><small>Factory F1 &amp; F2</small><small id="sub"></small><small id="st" style="font-weight:700"></small></h1>
+<div class="app"><header><h1><span class="logo">⚙</span><span class="tt"><span id="ttl"></span><small>Factory F1 &amp; F2 <span class="mu" id="mode"></span></small></span><small id="sub"></small><small id="st"></small></h1>
 <div class="db"><button id="lgi" style="flex:1">Indonesia</button><button id="lgk" style="flex:1">한국어</button></div>
 <div class="lb"><b>날짜</b> <small>Tanggal</small></div><div class="db" id="dbr"><button id="dp" title="Hari sebelumnya">◀</button><input type="date" id="dt"><button id="dn" title="Hari berikutnya">▶</button><select id="hs"></select><button id="dh"><b>오늘</b><small>Hari ini</small></button><button id="dd" class="dg"><b>삭제</b><small>Hapus tgl</small></button></div>
 <div id="dl" class="lb" style="font-weight:700;font-size:14px;margin:-4px 0 2px"></div>
 <nav id="nav"></nav>
-<nav class="act"><button id="bx"><b>⬇ 엑셀 내보내기</b><small>Ekspor Excel</small></button><button id="bj"><b>백업</b><small>Backup JSON (cadangan)</small></button><button id="bi"><b>가져오기</b><small>Impor JSON</small></button><button id="br" class="dg"><b>초기화</b><small>Reset (atur ulang)</small></button></nav>
+<nav class="act"><button id="bx"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></span><b>엑셀 내보내기</b><small>Ekspor Excel</small></button><button id="bj"><span class="ni"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span><b>백업</b><small>Backup JSON (cadangan)</small></button><button id="bi"><span class="ni"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg></span><b>가져오기</b><small>Impor JSON</small></button><button id="br" class="dg"><span class="ni"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></span><b>초기화</b><small>Reset (atur ulang)</small></button></nav>
 <div class="db"><button id="bl" class="pri" style="flex:1"></button><button id="bk" hidden></button></div>
 <div id="onl" class="card" style="padding:10px;font-size:12.5px"></div>
 <input type="file" id="fi" accept=".json" hidden>
@@ -238,14 +346,23 @@ const byBuyer=r=>!buy.trim()||[r.buyer,r.style,r.co_style].some(v=>String(v??'')
 const styleSel=rows=>`<select id="sy" aria-label="Filter style" style="max-width:min(300px,100%)"><option value="">전체 스타일 (Semua Style)</option>${[...new Set([...rows.flatMap(r=>[r.buyer,r.style,r.co_style].filter(v=>!buy||buyerOf(v)==buy).map(styleOf)),sty].filter(Boolean))].sort().map(v=>`<option value="${esc(v)}" ${v==sty?'selected':''}>${esc(v)}</option>`).join('')}</select>`;
 const buyerSel=()=>`<input id="bq" placeholder="바이어 (Cari buyer)…" aria-label="Cari buyer" value="${esc(buy)}">`;
 const styleBuyer=rows=>`<select id="bs" aria-label="Filter buyer"><option value="">전체 바이어 (Semua Buyer)</option>${[...new Set([...rows.flatMap(buyers),buy].filter(Boolean))].sort().map(b=>`<option value="${esc(b)}" ${b==buy?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+const dDiff=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const ICL='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="8" cy="5" r="2.3" fill="currentColor"/><path d="M8 8.5v6.5M3.2 3.6 1.6 2.4M12.8 3.6l1.6-1.2M2.6 6.8H.8M13.4 6.8h1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>';
+const ICN='<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.2v9.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="8" cy="3" r="1" fill="var(--pb,#242a32)"/><path d="M1.5 14.5l1.7-2 1.7 2 1.7-2 1.7 2 1.7-2 1.7 2 1.7-2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+function coInfo(f,m){const s=(S.sched||[]).find(r=>r.factory==f&&String(r.no).trim()==String(m.no).trim());if(!s||!s.end)return{c:'n',t:'',p:0,tip:'Belum ada jadwal'};
+const left=dDiff(S.date,s.end),tot=s.start?Math.max(1,dDiff(s.start,s.end)):0,p=tot?Math.max(0,Math.min(100,Math.round(dDiff(s.start,S.date)/tot*100))):0;
+const c=left<0?'r':left<=7?'a':'g',t=left<0?'lewat '+(-left)+' hr':left==0?'hari ini':left+' hr lagi';
+return{c,t,p:left<0?100:p,tip:'Job selesai '+s.end+(s.co_start?' \u00b7 CO mulai '+s.co_start:'')+(s.co_style?' \u00b7 CO: '+s.co_style:''),left}}
 function mapView(){const L=q.toLowerCase();
-const row=(f,rw)=>`<div class="mr">${S.mapping[f][rw].map((m,i)=>{const hit=(!L||Object.values(m).join(' ').toLowerCase().includes(L))&&byBuyer(m);const lz=m.type=='Laser';return `<button class="mc ${lz?'l1':'l2'} ${hit?'':'dim'}" style="--bc:${brandColor(m.brand)}" onclick="medit('${f}','${rw}',${i})" title="Klik untuk edit"><div class="mh"><b>${esc(m.no)}</b><span>${esc(m.brand)}</span></div><span class="tag ${lz?'ok':'wa'}">${esc(m.type)}</span><div class="ms">${esc(m.style)}</div><div class="mp">${esc(m.pattern)}</div><div class="mf mu">Line ${esc(m.line)}</div></button>`}).join('')}<button class="mc add" onclick="medit('${f}','${rw}',-1)">+ Mesin</button></div>`;
+const row=(f,rw)=>`<div class="mr">${S.mapping[f][rw].map((m,i)=>{const hit=(!L||Object.values(m).join(' ').toLowerCase().includes(L))&&byBuyer(m);const lz=m.type=='Laser',ci=coInfo(f,m);return `<button class="mc ${lz?'l1':'l2'} ${hit?'':'dim'}" style="--bc:${brandColor(m.brand)}" onclick="medit('${f}','${rw}',${i})" title="Klik untuk edit"><div class="mh"><b class="pn">${esc(m.no)}</b><span class="br">${esc(m.brand)}</span><i class="lp ${ci.c}" title="${esc(ci.tip)}"></i></div><span class="ty ${lz?'lz':'nl'}">${lz?ICL:ICN}${esc(m.type)}</span><div class="ms">${esc(m.style)}</div><div class="mp">${esc(m.pattern)}</div><div class="mf"><span>Line ${esc(m.line)}</span>${ci.t?`<span class="co ${ci.c}" title="${esc(ci.tip)}">${ci.t}</span>`:''}</div>${ci.c!='n'?`<div class="pg ${ci.c}"><i style="width:${ci.p}%"></i></div>`:''}</button>`}).join('')}<button class="mc add" onclick="medit('${f}','${rw}',-1)">+ Mesin</button></div>`;
 const tot=F.reduce((a,f)=>a+mcnt(f).length,0);
 const src=keys().filter(k=>k!=S.date&&F.some(f=>['top','bottom'].some(r=>S.snaps[k].mapping[f][r].length))).pop();
+const st={g:0,a:0,r:0,n:0};F.forEach(f=>mcnt(f).forEach(m=>st[coInfo(f,m).c]++));
 return `<div class="tools"><input id="mq" placeholder="Cari mesin / style / pattern\u2026" value="${esc(q)}"><select id="mf"><option value="">전체 공장 (Semua Factory)</option>${F.map(f=>`<option ${f==fac?'selected':''}>${f}</option>`).join('')}</select>${buyerSel(F.flatMap(mcnt))}<span class="mu" style="align-self:center">Klik kartu mesin untuk edit \u00b7 kartu yang tidak cocok dengan pencarian diredupkan</span></div>
-<div class="lg"><span>카드 색상 = 브랜드 <small>(warna kartu = brand)</small></span>${[...new Set(F.flatMap(f=>mcnt(f).map(m=>String(m.brand||'').trim())))].filter(Boolean).map(b=>`<span><i style="background:${brandColor(b)}"></i>${esc(b)}</span>`).join('')}</div>
+<div class="lg"><span>카드 색상 = 브랜드 <small>(warna strip kartu = brand)</small></span>${[...new Set(F.flatMap(f=>mcnt(f).map(m=>String(m.brand||'').trim())))].filter(Boolean).map(b=>`<span><i style="background:${brandColor(b)}"></i>${esc(b)}</span>`).join('')}</div>
 ${!tot&&src?`<div class="card" style="margin-bottom:12px">Mapping tanggal ${S.date} masih kosong. <button class="pri sm" onclick="copyMap('${src}')">Salin mapping dari ${src}</button></div>`:''}
-${F.filter(f=>!fac||f==fac).map(f=>{const a=mcnt(f),lz=a.filter(m=>m.type=='Laser').length;return `<div class="card" style="margin-bottom:12px"><h3>Factory ${f} <span class="mu">\u00b7 ${a.length} mesin \u00b7 Laser ${lz} \u00b7 Non Laser ${a.length-lz}</span></h3><div class="mw"><div class="mi">${row(f,'top')}<div class="ap">AIR PIPE</div>${row(f,'bottom')}</div></div></div>`}).join('')}`}
+${tot?`<div class="an"><span class="at">ANDON</span><span class="ai"><i class="lp g"></i><b>${st.g}</b> Normal</span><span class="ai"><i class="lp a"></i><b>${st.a}</b> Job selesai \u2264 7 hari</span><span class="ai"><i class="lp r"></i><b>${st.r}</b> Lewat jadwal</span>${st.n?`<span class="ai"><i class="lp n"></i><b>${st.n}</b> Tanpa jadwal</span>`:''}<small>Lampu = sisa waktu job (kolom End di Schedule) terhadap tanggal ${S.date}</small></div>`:''}
+${F.filter(f=>!fac||f==fac).map(f=>{const a=mcnt(f),lz=a.filter(m=>m.type=='Laser').length;return `<section class="fl"><div class="hz"></div><div class="fh"><h3><span>FACTORY</span><b>${f}</b></h3><div class="fs"><span><b>${a.length}</b> UNIT</span><span class="lz"><b>${lz}</b> LASER</span><span class="nl"><b>${a.length-lz}</b> NON LASER</span></div></div><div class="mw"><div class="mi">${row(f,'top')}<div class="ap"><span>AIR PIPE</span></div>${row(f,'bottom')}</div></div></section>`}).join('')}`}
 function copyMap(s){S.snaps[S.date].mapping=clone(S.snaps[s].mapping);load(S.date);save();render()}
 function medit(f,row,i){const r=i<0?{type:'Laser'}:S.mapping[f][row][i];
 $('dlg').innerHTML=`<h3>${i<0?'Tambah':'Edit'} mesin \u2014 ${f} (baris ${row=='top'?'atas':'bawah'})</h3><div class="fg">${MF.map(x=>`<div class="fld" ${x[0]=='style'||x[0]=='pattern'?'style="grid-column:1/-1"':''}><label>${x[1]}</label>${x[2]=='sel'?`<select id="m_${x[0]}">${x[3].map(o=>`<option ${o==r[x[0]]?'selected':''}>${o}</option>`).join('')}</select>`:`<input id="m_${x[0]}" value="${esc(r[x[0]])}">`}</div>`).join('')}</div>
@@ -258,6 +375,56 @@ F.forEach(f=>{const t=S.mapping[f].top,b=S.mapping[f].bottom,w=Math.max(t.length
 const ws=XLSX.utils.aoa_to_sheet(aoa);ws['!merges']=mg;return ws}
 function banner(){const p=prevOf(S.date);return `<div class="card" style="max-width:560px;margin:30px auto;text-align:center"><h3>Belum ada data untuk tanggal ${S.date}</h3><p class="mu">${p?'Salin data dari tanggal '+p+' lalu perbarui sesuai kondisi hari ini, atau mulai dari kosong.':'Mulai dengan data kosong.'}</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${p?`<button class="pri" onclick="mkSnap('copy')">Salin dari ${p}</button>`:''}<button onclick="mkSnap('empty')">Mulai kosong</button></div></div>`}
 function trend(){return keys().slice(-14).map(d=>{const P=S.snaps[d].pattern,n=P.reduce((a,r)=>a+(+r.need||0),0),x=P.reduce((a,r)=>a+(+r.done||0),0),p=n?Math.round(x/n*100):0;return `<div class="bar" style="cursor:pointer;grid-template-columns:90px 1fr 44px" onclick="setDate('${d}')"><span>${d}</span><div><i style="width:${Math.min(p,100)}%;${d==S.date?'background:var(--ok)':''}"></i></div><em>${p}%</em></div>`}).join('')}
+function addD(k,n){const d=new Date(k+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function spark(v,c){if(v.length<2)return'';const mx=Math.max(...v),mn=Math.min(...v),w=84,h=30,sp=mx-mn||1,id='sg'+c.slice(1),pts=v.map((x,i)=>[i*(w/(v.length-1)),h-3-((x-mn)/sp)*(h-8)]),ln=pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+return `<svg class="sp" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><polygon points="0,${h} ${ln} ${w},${h}" fill="url(#${id})"/><polyline points="${ln}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function chip(v,good,unit){if(v.length<2)return'';const r=Math.round((v[v.length-1]-v[v.length-2])*10)/10,cls=r==0?'eq':good==0?'nt':((r>0)==(good>0)?'up':'dn');
+return `<span class="chip ${cls}">${r>0?'▲ +':r<0?'▼ ':'● '}${r}${unit||''}</span><em>${t('이전 일자 대비','vs tgl sebelumnya')}</em>`}
+function loadChart(C){const W=760,H=250,pl=30,pr=10,pt=10,pb=26,days=92,start=addD(S.date,-21),xs=[...Array(days)].map((_,i)=>addD(start,i));
+const a=xs.map(d=>C.filter(r=>r.start&&r.end&&r.start<=d&&r.end>=d).length),b=xs.map(d=>C.filter(r=>r.co_start&&r.co_end&&r.co_start<=d&&r.co_end>=d).length);
+const mx=Math.max(5,Math.ceil(Math.max(...a,...b)/5)*5),X=i=>pl+i*(W-pl-pr)/(days-1),Y=v=>pt+(H-pt-pb)*(1-v/mx),
+path=arr=>arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join(''),area=arr=>path(arr)+`L${X(days-1).toFixed(1)},${Y(0)}L${X(0)},${Y(0)}Z`;
+let g='';for(let v=0;v<=mx;v+=mx/5){g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#272731"/><text x="${pl-6}" y="${Y(v)+3}" text-anchor="end" fill="#9a9aa8" font-size="10">${Math.round(v)}</text>`}
+xs.forEach((d,i)=>{if(i%14==0)g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle" fill="#9a9aa8" font-size="10">${d.slice(8)}/${d.slice(5,7)}</text>`});
+const ti=xs.indexOf(S.date),step=(W-pl-pr)/(days-1);
+const hv=xs.map((d,i)=>`<rect x="${(X(i)-step/2).toFixed(1)}" y="${pt}" width="${step.toFixed(1)}" height="${H-pt-pb}" fill="transparent"><title>${d} · ${t('진행 일정','Jadwal berjalan')} ${a[i]} · ${t('교체','Change over')} ${b[i]}</title></rect>`).join('');
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block"><defs><linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a855f7" stop-opacity=".5"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>${g}
+<path d="${area(a)}" fill="url(#gA)"/><path d="${path(a)}" fill="none" stroke="#a855f7" stroke-width="2.2"/><path d="${area(b)}" fill="url(#gB)"/><path d="${path(b)}" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
+${ti>=0?`<line x1="${X(ti)}" x2="${X(ti)}" y1="${pt}" y2="${H-pb}" stroke="#ef4444" stroke-dasharray="4 3"/><text x="${X(ti)+4}" y="${pt+10}" fill="#ef4444" font-size="10">${t('오늘','Hari ini')}</text>`:''}${hv}</svg>`}
+function brandStack(C){const br={};C.forEach(r=>{const k=String(r.brand||'-').trim()||'-';(br[k]=br[k]||{F1:0,F2:0})[r.factory]=((br[k]||{})[r.factory]||0)+1});
+const en=Object.entries(br).sort((x,y)=>(y[1].F1+y[1].F2)-(x[1].F1+x[1].F2)).slice(0,6),mx=Math.max(1,...en.map(([,v])=>v.F1+v.F2)),W=360,H=190,bw=40,gp=(W-en.length*bw)/(en.length+1),ch=H-46;
+const all=Object.entries(br).sort((x,y)=>(y[1].F1+y[1].F2)-(x[1].F1+x[1].F2)),T1=all.reduce((a,[,v])=>a+v.F1,0),T2=all.reduce((a,[,v])=>a+v.F2,0),
+tb=`<table class="ovt"><thead><tr><th>${t('브랜드','Brand')}</th><th>F1</th><th>F2</th><th>${t('합계','Total')}</th></tr></thead><tbody>${all.map(([n,v])=>`<tr><td>${esc(n)}</td><td class="f1n">${v.F1}</td><td class="f2n">${v.F2}</td><td><b>${v.F1+v.F2}</b></td></tr>`).join('')}</tbody><tfoot><tr><td>${t('전체','Semua')}</td><td class="f1n">${T1}</td><td class="f2n">${T2}</td><td>${T1+T2}</td></tr></tfoot></table>`;
+return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${en.map(([n,v],i)=>{const x=gp+i*(bw+gp),h2=v.F2/mx*ch,h1=v.F1/mx*ch,y2=H-26-h2,y1=y2-h1;
+return `<g><title>${esc(n)} · F1 ${v.F1} · F2 ${v.F2}</title><rect x="${x}" y="${y2}" width="${bw}" height="${h2}" rx="4" fill="#a855f7"/><rect x="${x}" y="${y1}" width="${bw}" height="${h1}" rx="4" fill="#22d3ee"/>${h2>=16?`<text x="${x+bw/2}" y="${y2+h2/2+4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">${v.F2}</text>`:''}${h1>=16?`<text x="${x+bw/2}" y="${y1+h1/2+4}" text-anchor="middle" fill="#0b0b0f" font-size="12" font-weight="800">${v.F1}</text>`:''}<text x="${x+bw/2}" y="${y1-5}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${v.F1+v.F2}</text><text x="${x+bw/2}" y="${H-9}" text-anchor="middle" fill="#9a9aa8" font-size="10">${esc(n.slice(0,8))}</text></g>`}).join('')}</svg>
+<div class="ovlg"><span><i style="background:#22d3ee"></i>F1</span><span><i style="background:#a855f7"></i>F2</span></div>`}
+function typeBars(C){return ['F1','F2'].map(f=>{const L=C.filter(r=>r.factory==f&&r.type=='Laser').length,N=C.filter(r=>r.factory==f&&r.type!='Laser').length,tt=L+N||1;
+return `<div class="stkr"><b>${f}</b><div class="stk"><i style="width:${L/tt*100}%;background:#a855f7">${L||''}</i><i style="width:${N/tt*100}%;background:#22d3ee">${N||''}</i></div><em>${L+N}</em></div>`}).join('')+`<div class="ovlg"><span><i style="background:#a855f7"></i>Laser</span><span><i style="background:#22d3ee"></i>Non Laser</span></div>`}
+function ovHTML(C,open,co,need,done){
+const ks=keys().filter(k=>k<=S.date).slice(-14),SN=ks.map(k=>S.snaps[k]),f2=a=>df?(a||[]).filter(r=>r.factory==df):(a||[]);
+const vM=SN.map(s=>f2(s.sched).length),vP=SN.map(s=>{const p=f2(s.pattern),n=p.reduce((a,r)=>a+(+r.need||0),0),d=p.reduce((a,r)=>a+(+r.done||0),0);return n?Math.round(d/n*100):0}),
+vO=SN.map(s=>f2(s.pattern).filter(r=>sel(r)<0).length),vE=SN.map((s,i)=>f2(s.sched).filter(r=>r.end&&r.end>=ks[i]&&r.end<=addD(ks[i],7)).length);
+const ic=(g,c)=>`<span class="ic" style="background:${c}26;color:${c}">${g}</span>`,pct=need?Math.round(done/need*100):0;
+const kp=[
+[ic('⚙','#a855f7'),t('예정 머신','Mesin Terjadwal'),C.length,'',`F1 ${C.filter(r=>r.factory=='F1').length} · F2 ${C.filter(r=>r.factory=='F2').length}`,vM,'#a855f7',0,''],
+[ic('✓','#34d399'),t('패턴 완료율','Pattern Selesai'),pct+'%','',`${done}/${need} pcs`,vP,'#34d399',1,'%'],
+[ic('◷','#fb923c'),t('진행 중 패턴','Pattern On Progres'),open.length,'color:#fb923c',t('부족 행','baris kurang'),vO,'#fb923c',-1,''],
+[ic('⏳','#22d3ee'),t('곧 종료 (≤7일)','Berakhir ≤ 7 hari'),co.length,'',t('일정','jadwal'),vE,'#22d3ee',0,'']];
+const kh=kp.map(k=>`<div class="ovkc">${k[0]}<span class="ovl">${k[1]}</span><b style="${k[3]}">${k[2]}</b><div class="ovsub">${k[4]}</div><div class="ovch">${chip(k[5],k[7],k[8])}</div>${spark(k[5],k[6])}</div>`).join('');
+const dd=s=>new Date(s+'T00:00:00').getTime(),dl=r=>Math.round((dd(r.end)-dd(S.date))/864e5);
+const al=[];co.slice(0,5).forEach(r=>{const n=dl(r);al.push({g:'⏳',c:n<=1?'#fb923c':'#22d3ee',tt:`${esc(r.factory)}-${esc(r.no)} · ${t('일정 종료','jadwal berakhir')}`,sb:`${esc(r.style)} → ${esc(r.co_style||'-')}`,tm:n<=0?t('오늘','Hari ini'):n==1?t('내일','Besok'):n+t('일 후',' hari lagi')})});
+open.slice(0,3).forEach(r=>al.push({g:'!',c:'#ef4444',tt:`${t('패턴 부족','Pattern kurang')} ${Math.abs(sel(r))} pcs`,sb:`${esc(r.pattern)} · ${esc(String(r.buyer||'').split(' ').slice(0,2).join(' '))}`,tm:esc(r.factory||'')}));
+const ah=al.map(a=>`<div class="alr">${ic(a.g,a.c)}<div class="alt"><b>${a.tt}</b><span>${a.sb}</span></div><em>${a.tm}</em></div>`).join('')||`<span class="mu">${t('알림 없음','Tidak ada peringatan')}</span>`;
+const st=[...C].filter(r=>r.end).sort((a,b)=>a.end.localeCompare(b.end)).map(r=>{const n=dl(r),k=n<0?['rd',t('지남','Lewat')]:n<=7?['am',n==0?t('오늘','Hari ini'):n+t('일',' hari')]:['gn',t('진행 중','Berjalan')];
+return `<tr><td><b>${esc(r.factory)}-${esc(r.no)}</b><br><span class="mu">${esc(r.brand||'')}</span></td><td class="w">${esc(r.style)}<br><span class="mu">${esc(r.pattern)}</span></td><td><span class="sch ${k[0]}">${k[1]}</span><br><span class="mu">${esc(r.end)}</span></td></tr>`}).join('');
+return `<div class="ovd"><h2 class="ovh">${t('개요','Overview')}</h2><div class="ovs">${t('환영합니다','Selamat datang')}${ME?', '+esc(ME.name||ME.id):''} · ${t('CNC 머신 현황 F1·F2 · 기준일 ','Kondisi mesin CNC F1·F2 · data per ')}${S.date}</div>
+<div class="ovk">${kh}</div>
+<div class="ovrow"><div class="card"><div class="ovtit"><h3>${t('일정 부하 추이','Beban Jadwal Mesin')}</h3><div class="ovlg" style="margin:0"><span><i style="background:#a855f7"></i>${t('진행 일정','Jadwal berjalan')}</span><span><i style="background:#22d3ee"></i>Change over</span></div></div>${loadChart(C)}</div>
+<div class="card"><div class="ovtit"><h3>${t('최근 알림','Peringatan Terbaru')}</h3><a onclick="go('sched')">${t('전체 보기','Lihat semua')}</a></div>${ah}</div></div>
+<div class="ov3"><div class="card"><div class="ovtit"><h3>${t('브랜드별 머신 분포','Distribusi Mesin per Brand')}</h3></div>${brandStack(C)}</div>
+<div class="card"><div class="ovtit"><h3>${t('레이저 / 비레이저','Laser vs Non Laser')}</h3></div>${typeBars(C)}</div>
+<div class="card"><div class="ovtit"><h3>${t('머신 상태','Status Mesin')}</h3><a onclick="go('sched')">${t('전체 보기','Lihat semua')}</a></div><div class="wrap" style="max-height:250px"><table>${st||'<tr><td class="mu">-</td></tr>'}</table></div></div></div></div>`}
+
 function dash(){
 const ff=a=>df?a.filter(r=>r.factory==df):a;const P=ff(S.pattern),A=noAct(S.date)?[]:ff(S.actual),C=ff(S.sched);
 const need=P.reduce((a,r)=>a+(+r.need||0),0),done=P.reduce((a,r)=>a+(+r.done||0),0),open=P.filter(r=>sel(r)<0);
@@ -266,17 +433,7 @@ const co=C.filter(r=>r.end&&new Date(r.end)<=lim&&new Date(r.end)>=now).sort((a,
 const cof=co.filter(r=>byBuyer(r)&&(!df||r.factory==df)&&(!dq||Object.values(r).join(' ').toLowerCase().includes(dq.toLowerCase())));
 const byP={};open.forEach(r=>{const k=r.pattern+' · '+r.buyer.split(' ').slice(0,2).join(' ');byP[k]=(byP[k]||0)+Math.abs(sel(r))});
 const top=Object.fromEntries(Object.entries(byP).sort((a,b)=>b[1]-a[1]).slice(0,8));
-return `<div class="grid">
-<div class="card kpi"><b>${C.length}</b><span><i class="kr">예정 머신</i>Mesin terjadwal (F1 ${C.filter(r=>r.factory=='F1').length} · F2 ${C.filter(r=>r.factory=='F2').length})</span></div>
-${noAct(S.date)?'':`<div class="card kpi"><b>${A.length}</b><span>Proses aktual · ${A.filter(r=>r.status=='Done').length} Done</span></div>`}
-<div class="card kpi"><b>${need?Math.round(done/need*100):0}%</b><span><i class="kr">패턴 완료율</i>Pattern selesai (${done}/${need} pcs)</span></div>
-<div class="card kpi"><b style="color:var(--wa)">${open.length}</b><span><i class="kr">진행 중</i>Baris pattern masih on progres</span></div>
-<div class="card kpi"><b>${co.length}</b><span><i class="kr">곧 종료</i>Jadwal akan berakhir ≤ 7 hari</span></div></div>
-<div class="two">
-<div class="card"><h3>브랜드별 머신 <small class="id">Mesin per Brand</small></h3>${pie(cnt(C,r=>String(r.brand||'').trim()),brandColor)}</div>
-<div class="card"><h3>레이저 vs 비레이저 <small class="id">Laser vs Non Laser</small></h3>${bars(cnt(C,r=>r.type))}<h3 style="margin-top:14px">공장별 머신 <small class="id">Mesin per Factory</small></h3>${bars(cnt(C,r=>r.factory))}</div>
-${noAct(S.date)?'':`<div class="card"><h3>바이어별 머신 <small class="id">Mesin per Buyer (Aktual)</small></h3>${bars(cnt(A,r=>r.style.split(' ')[0]))}</div>`}
-<div class="card"><h3>패턴 부족량 <small class="id">Kekurangan Pattern Terbesar (pcs)</small></h3>${bars(top)}</div></div>
+return `${ovHTML(C,open,co,need,done)}
 <div class="card" style="margin-top:12px"><h3>종료 예정 일정 <small class="id">Jadwal akan berakhir (7 hari ke depan dari tanggal terpilih)</small></h3><div class="tools"><input id="dq" placeholder="검색 (Cari)…" value="${esc(dq)}"><select id="df"><option value="">전체 공장 (Semua Factory)</option>${F.map(f=>`<option ${f==df?'selected':''}>${f}</option>`).join('')}</select>${buyerSel(co)}<span class="mu" style="align-self:center">${cof.length} / ${co.length} jadwal</span></div><div class="wrap" style="max-height:340px"><table><tr><th>공장<small class="id">F</small></th><th>머신<small class="id">Mesin</small></th><th>라인<small class="id">Line</small></th><th>브랜드<small class="id">Brand</small></th><th>현재 스타일<small class="id">Style saat ini</small></th><th>종료<small class="id">Berakhir</small></th><th>교체 예정<small class="id">Change over ke</small></th><th>시작<small class="id">Mulai</small></th></tr>
 ${cof.map(r=>`<tr><td>${esc(r.factory)}</td><td>${esc(r.no)}</td><td>${esc(r.line)}</td><td>${esc(r.brand)}</td><td class="w">${esc(r.style)}<br><span class="mu">${esc(r.pattern)}</span></td><td><span class="tag ${new Date(r.end)<now?'ok':'wa'}">${esc(r.end)}</span></td><td class="w">${esc(r.co_style)}<br><span class="mu">${esc(r.co_pattern)}</span></td><td>${esc(r.co_start)}</td></tr>`).join('')||'<tr><td colspan="8" class="mu">Tidak ada</td></tr>'}</table></div></div>`}
 function mapSort(arr,g=x=>x){const MO=[];F.forEach(f=>['top','bottom'].forEach(rw=>S.mapping[f][rw].forEach(m=>MO.push({f,n:parseInt(m.no)||0,b:String(m.brand||'').trim().toLowerCase(),t:String(m.type||'').trim().toLowerCase(),l:String(m.line||'').split(/[^0-9]+/).filter(Boolean).map(Number)}))));
@@ -320,8 +477,9 @@ const pt=k=='pattern';
 return `${k=='sched'?gantt(S.sched.filter(r=>(!fac||r.factory==fac)&&byBuyer(r))):''}<div class="tools"><input id="q" placeholder="검색 (Cari)…" value="${esc(q)}"><select id="fs"><option value="">전체 공장 (Semua Factory)</option>${F.map(f=>`<option ${f==fac?'selected':''}>${f}</option>`).join('')}</select>${k=='pattern'?`<select id="ks"><option value="">Semua Keterangan</option>${['Done','on progres'].map(o=>`<option ${o==ket?'selected':''}>${o}</option>`).join('')}</select>`:''}${buyerSel()}${k=='sched'&&Object.values(colf).some(Boolean)?`<button onclick="colf={};render()"><b>필터 해제</b> <small>Hapus filter kolom</small></button>`:''}<button class="pri" onclick="edit('${k}',-1)">+ 추가 (Tambah Data)</button><span class="mu" style="align-self:center">${vis.length} / ${rows.length} baris</span></div>
 <div class="wrap"><table><tr><th></th>${c.c.map(x=>`<th>${hk(x[1].replace(/ \(.*/,''))}${k=='sched'?`<input class="cfi" data-f="${x[0]}" list="dl_${x[0]}" placeholder="🔍" value="${esc(colf[x[0]]||'')}">`:''}</th>`).join('')}${pt?`<th>${hk('Selisih')}</th><th>${hk('Ket')}</th>`:''}</tr>
 ${vis.map(([r,i])=>`<tr><td style="white-space:nowrap"><button class="sm" onclick="edit('${k}',${i})">수정 <small>Edit</small></button> <button class="sm dg" onclick="del('${k}',${i})">삭제 <small>Hapus</small></button></td>${c.c.map(x=>`<td class="${x[4]?'w':''}">${x[0]=='status'?`<span class="tag ${r.status=='Done'?'ok':'wa'}">${esc(r.status)}</span>`:esc(r[x[0]])}</td>`).join('')}${pt?`<td>${sel(r)}</td><td><span class="tag ${sel(r)>=0?'ok':'wa'}">${sel(r)>=0?'Done':'on progres'}</span></td>`:''}</tr>`).join('')}</table></div>${k=='sched'?c.c.map(x=>`<datalist id="dl_${x[0]}">${[...new Set(rows.map(z=>String(z[x[0]]??'')).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}">`).join('')}</datalist>`).join(''):''}`}
+const NI={"dash": "<span class=\"ni\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg></span>", "sched": "<span class=\"ni\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6h9M8 12h12M6 18h10\"/><path d=\"M3 3v18\"/></svg></span>", "actual": "<span class=\"ni\"><svg viewBox=\"0 0 24 24\"><path d=\"M3 12h4l3-8 4 16 3-8h4\"/></svg></span>", "mapping": "<span class=\"ni\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14\"/></svg></span>", "pattern": "<span class=\"ni\"><svg viewBox=\"0 0 24 24\"><path d=\"m12 3 9 5-9 5-9-5 9-5zM3 13l9 5 9-5\"/></svg></span>"};
 function render(){
-if(tab=='actual'&&noAct(S.date))tab='dash';$('nav').innerHTML=NAV.filter(([k])=>!(k=='actual'&&noAct(S.date))).map(([k,l,i])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')"><b>${l}</b><small>${i||''}</small></button>`).join('');
+if(tab=='actual'&&noAct(S.date))tab='dash';$('nav').innerHTML=NAV.filter(([k])=>!(k=='actual'&&noAct(S.date))).map(([k,l,i])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')">${NI[k]||''}<b>${l}</b><small>${i||''}</small></button>`).join('');
 $('sub').textContent='기준일 (Data per) '+S.date+(S.saved?' · tersimpan '+new Date(S.saved).toLocaleString(LOC()):'');
 $('dt').value=S.date;$('hs').innerHTML='<option value="">기록 (Riwayat tanggal)…</option>'+keys().reverse().map(k=>`<option ${k==S.date?'selected':''}>${k}</option>`).join('');
 $('m').innerHTML=!S.snaps[S.date]?banner():tab=='dash'?dash():tab=='mapping'?mapView():tbl(tab);
@@ -365,7 +523,7 @@ function cv(s){s=String(s);let r=s.replace(PR,(m,a,b)=>LANG=='ko'?a:b);if(LANG==
 //}CV
 function loc(root){const ko=LANG=='ko',ns=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
 while(w.nextNode())ns.push(w.currentNode);
-ns.forEach(n=>{if(n.__o===undefined)n.__o=n.nodeValue;const p=n.parentElement;if(!p||p.closest('td:not([colspan]),.mc:not(.add),.gn,#onl,#lpg,#dl,script,style,textarea'))return;n.nodeValue=cv(n.__o)});
+ns.forEach(n=>{if(n.__o===undefined)n.__o=n.nodeValue;const p=n.parentElement;if(!p||p.closest('td:not([colspan]),.mc:not(.add),.gn,#onl,#lpg,#dl,.ovd,script,style,textarea'))return;n.nodeValue=cv(n.__o)});
 root.querySelectorAll('[placeholder],[title],[aria-label]').forEach(e=>['placeholder','title','aria-label'].forEach(a=>{if(!e.hasAttribute(a))return;const k='_o'+a;if(e[k]===undefined)e[k]=e.getAttribute(a);e.setAttribute(a,cv(e[k]))}));
 root.querySelectorAll('small').forEach(m=>{let p=m.previousSibling;while(p&&p.nodeType==3&&!(p.__o??p.nodeValue).trim())p=p.previousSibling;
 if(!p||(p.nodeType==1&&!/^(B|I)$/.test(p.tagName)))return;const kt=p.nodeType==3?(p.__o??p.nodeValue):p.textContent;if(!HG.test(kt))return;
